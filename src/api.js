@@ -19,7 +19,7 @@
 // };
 
 // https://newb-1.onrender.com
-const API_BASE = "https://newb-1.onrender.com/api/users";
+
  const API = process.env.REACT_APP_API_BASE_URL;
 async function handleRes(res) {
   const json = await res.json().catch(() => ({}));
@@ -28,7 +28,7 @@ async function handleRes(res) {
 }
 
 export const signupUser = async (data) => {
-  const res = await fetch(`${API}/signup`, {
+  const res = await fetch(`${API}/api/users/signup`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -37,7 +37,7 @@ export const signupUser = async (data) => {
 };
 
 export const loginUser = async (data) => {
-  const res = await fetch(`${API}/login`, {
+  const res = await fetch(`${API}/api/users/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
