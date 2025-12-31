@@ -577,11 +577,11 @@ export default function InvoicePage() {
   const [description, setDescription] = useState("");
   const [address, setAddress] = useState({});
   const [loading, setLoading] = useState(true);
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   /* ================= FETCH JOB ================= */
   const fetchJob = async () => {
     try {
-      const res = await fetch(`https://newb-1.onrender.com/admin/jobs/${jobId}`);
+      const res = await fetch(`${API}/admin/jobs/${jobId}`);
       const data = await res.json();
       setOrder(data);
       localStorage.setItem(JOB_CACHE_KEY, JSON.stringify(data));
@@ -642,7 +642,7 @@ ${order.problem || "N/A"}`
     }
 // https://newb-1.onrender.com
     try {
-      const res = await fetch("https://newb-1.onrender.com/admin/send-invoice", {
+      const res = await fetch(`${API}/admin/send-invoice`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

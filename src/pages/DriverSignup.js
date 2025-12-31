@@ -389,7 +389,7 @@ const CACHE_KEY = "driver_signup_draft";
 
 export default function DriverSignup() {
   const navigate = useNavigate();
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -445,7 +445,7 @@ export default function DriverSignup() {
 // https://newb-1.onrender.com
     try {
       const res = await fetch(
-        "https://newb-1.onrender.com/api/drivers/register",
+        `${API}/api/drivers/register`,
         {
           method: "POST",
           body: form,

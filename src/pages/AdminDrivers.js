@@ -126,12 +126,12 @@ export default function AdminDrivers() {
   const [loading, setLoading] = useState(false);
 
   const CACHE_KEY = "admin_drivers_cache";
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   // ✅ Fetch drivers with cache
   const fetchDrivers = async () => {
     setLoading(true);
     try {
-      const res = await fetch("https://newb-1.onrender.com/api/drivers");
+      const res = await fetch(`${API}/api/drivers`);
       const data = await res.json();
 
       setDrivers(Array.isArray(data) ? data : []);
@@ -151,7 +151,7 @@ export default function AdminDrivers() {
 
   // ✅ Approve driver
   const approveDriver = async (id) => {
-    await fetch(`https://newb-1.onrender.com/api/drivers/${id}/approve`, {
+    await fetch(`${API}/api/drivers/${id}/approve`, {
       method: "PUT",
     });
     alert("Driver approved");
@@ -165,7 +165,7 @@ export default function AdminDrivers() {
     );
     if (!confirmDelete) return;
 
-    await fetch(`https://newb-1.onrender.com/api/drivers/${id}`, {
+    await fetch(`${API}/api/drivers/${id}`, {
       method: "DELETE",
     });
     alert("Driver deleted");
@@ -218,7 +218,7 @@ export default function AdminDrivers() {
                   {d.drivingLicense && (
                     <li>
                       <a
-                        href={`https://newb-1.onrender.com/uploads/${d.drivingLicense}`}
+                        href={`${API}/uploads/${d.drivingLicense}`}
                         target="_blank"
                         rel="noreferrer"
                         className="text-red-600 underline"
@@ -230,7 +230,7 @@ export default function AdminDrivers() {
                   {d.abstractPaper && (
                     <li>
                       <a
-                        href={`https://newb-1.onrender.com/uploads/${d.abstractPaper}`}
+                        href={`${API}/uploads/${d.abstractPaper}`}
                         target="_blank"
                         rel="noreferrer"
                         className="text-red-600 underline"
@@ -243,7 +243,7 @@ export default function AdminDrivers() {
                     <li>
                       {/* https://newb-1.onrender.com */}
                       <a
-                        href={`https://newb-1.onrender.com/uploads/${d.insurance}`}
+                        href={`${API}/uploads/${d.insurance}`}
                         target="_blank"
                         rel="noreferrer"
                         className="text-red-600 underline"

@@ -4,13 +4,13 @@ import React, { useEffect, useState } from "react";
 export default function DriverOrdersHistory() {
   const [orders, setOrders] = useState([]);
   const driver = JSON.parse(localStorage.getItem("driver"));
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   const fetchOrders = async () => {
     if (!driver) return;
 // https://newb-1.onrender.com
     try {
       const res = await fetch(
-        `https://newb-1.onrender.com/api/drivers/orders/history/${driver._id}`
+        `${API}/api/drivers/orders/history/${driver._id}`
       );
       const data = await res.json();
       setOrders(data);
@@ -35,7 +35,7 @@ export default function DriverOrdersHistory() {
 
     try {
       const res = await fetch(
-        `https://newb-1.onrender.com/api/drivers/deliver/${orderId}`,
+        `${API}/api/drivers/deliver/${orderId}`,
         {
           method: "POST",
           body: formData,

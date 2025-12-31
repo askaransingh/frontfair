@@ -1323,7 +1323,7 @@ const inputClass =
 export default function Invoice() {
   const location = useLocation();
   const order = location.state?.order || {};
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   const DRAFT_KEY = "invoice_draft_cache";
   const INVOICE_LIST_KEY = "admin_invoice_list_cache";
 

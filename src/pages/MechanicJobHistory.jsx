@@ -41,15 +41,14 @@ export default function MechanicJobHistory() {
   const [loading, setLoading] = useState(false);
 
   const CACHE_KEY = `mechanic_job_history_${mechanicId}`;
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   // ✅ Fetch job history with cache
   const fetchHistory = async () => {
     if (!mechanicId) return;
     setLoading(true);
-// https://newb-1.onrender.com
     try {
       const res = await fetch(
-        `https://newb-1.onrender.com/mechanic/job-history/${mechanicId}`
+        `${API}/mechanic/job-history/${mechanicId}`
       );
       const data = await res.json();
       setJobs(Array.isArray(data) ? data : []);

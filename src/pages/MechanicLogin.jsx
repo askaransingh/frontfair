@@ -276,7 +276,7 @@ export default function MechanicLogin() {
     password: ""
   });
   const [loading, setLoading] = useState(false);
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   // ✅ Load cached email
   useEffect(() => {
     const cached = localStorage.getItem("mechanicLogin");
@@ -296,7 +296,7 @@ export default function MechanicLogin() {
 // https://newb-1.onrender.com
     setLoading(true);
     try {
-      const res = await fetch("https://newb-1.onrender.com/mechanic/login", {
+      const res = await fetch(`${API}/mechanic/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form)

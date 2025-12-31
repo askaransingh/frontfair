@@ -268,7 +268,7 @@ export default function Checkout() {
   const [expiry, setExpiry] = useState("");
   const [cvv, setCvv] = useState("");
   const [loading, setLoading] = useState(false);
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   // Load user
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("currentUser"));
@@ -306,7 +306,7 @@ export default function Checkout() {
     const cardRegex = /^\d{16}$/;
     const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
     const cvvRegex = /^\d{3,4}$/;
-
+   
     if (!email.trim()) return alert("Please enter your email.");
     if (!cardRegex.test(cardNumber)) return alert("Invalid card number. Must be 16 digits.");
     if (!expiryRegex.test(expiry)) return alert("Invalid expiry format (MM/YY).");
@@ -336,7 +336,7 @@ export default function Checkout() {
         items: cart,
       };
 // https://newb-1.onrender.com
-      const res = await fetch("https://newb-1.onrender.com/api/orders", {
+      const res = await fetch(`${API}/api/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -397,7 +397,7 @@ export default function Checkout() {
                     ? typeof item.images[0] === "string"
                       ? item.images[0].startsWith("http")
                         ? item.images[0] // already full URL
-                        : `https://newb-1.onrender.com/uploads/${item.images[0]}` // prepend server
+                        : `${API}/uploads/${item.images[0]}` // prepend server
                       : URL.createObjectURL(item.images[0]) // File object
                     : "/placeholder.png"
                 }

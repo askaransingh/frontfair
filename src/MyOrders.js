@@ -179,7 +179,7 @@ function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [autoRefresh, setAutoRefresh] = useState(false);
   const [loading, setLoading] = useState(false);
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   // 🔴 Fetch orders (with cache)
   const fetchOrders = async () => {
     if (!email) return alert("Please enter your email");
@@ -190,11 +190,11 @@ function MyOrders() {
     if (cached) {
       setOrders(JSON.parse(cached));
     }
-
+// https://newb-1.onrender.com
     setLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:6003/api/orders?email=${email}`
+        `https://newb-1.onrender.com/api/orders?email=${email}`
       );
       if (!res.ok) throw new Error("Failed to fetch orders");
 

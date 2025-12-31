@@ -211,7 +211,7 @@ export default function MechanicDashboard() {
 
   const mechanic = JSON.parse(localStorage.getItem("mechanic"));
   const mechanicId = mechanic?.id || mechanic?._id;
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   const [jobs, setJobs] = useState([]);
   const [note, setNote] = useState("");
   const [amount, setAmount] = useState("");
@@ -225,7 +225,7 @@ export default function MechanicDashboard() {
     setLoading(true);
     try {
       const res = await fetch(
-        `https://newb-1.onrender.com/mechanic/jobs/${mechanicId}`
+        `${API}/mechanic/jobs/${mechanicId}`
       );
       const data = await res.json();
       setJobs(Array.isArray(data) ? data : []);
@@ -243,14 +243,14 @@ export default function MechanicDashboard() {
   }, [mechanicId]);
 
   const accept = async (id) => {
-    await fetch(`https://newb-1.onrender.com/mechanic/accept-job/${id}`, {
+    await fetch(`${API}/mechanic/accept-job/${id}`, {
       method: "PUT"
     });
     fetchJobs();
   };
 
   const reject = async (id) => {
-    await fetch(`https://newb-1.onrender.com/mechanic/reject-job/${id}`, {
+    await fetch(`${API}/mechanic/reject-job/${id}`, {
       method: "PUT"
     });
     fetchJobs();
@@ -263,7 +263,7 @@ export default function MechanicDashboard() {
     }
 
     const res = await fetch(
-      "https://newb-1.onrender.com/mechanic/complete-job",
+      `${API}/mechanic/complete-job`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

@@ -3,6 +3,7 @@ import { useState } from "react";
 export default function VinDecoder() {
   const [vin, setVin] = useState("");
   const [vinData, setVinData] = useState(null);
+  const API = process.env.REACT_APP_API_BASE_URL;
 // https://newb-1.onrender.com
   const decodeVin = async () => {
     const res = await fetch(`https://newb-1.onrender.com/decode-vin/${vin}`);

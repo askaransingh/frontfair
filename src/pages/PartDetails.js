@@ -383,7 +383,7 @@ export default function PartDetailPage() {
   const [part, setPart] = useState(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   // const [cart, setCart] = useState(() => {
   //   if (location.state?.cart) return location.state.cart;
   //   const user = JSON.parse(localStorage.getItem("currentUser"));
@@ -419,7 +419,7 @@ export default function PartDetailPage() {
 // https://newb-1.onrender.com
     // 2️⃣ API
     try {
-      const res = await fetch(`https://newb-1.onrender.com/api/parts/${id}`);
+      const res = await fetch(`${API}/api/parts/${id}`);
       const data = await res.json();
       setPart(data);
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
@@ -478,7 +478,7 @@ export default function PartDetailPage() {
             <img
               src={
                 part.images?.[0]
-                  ? `https://newb-1.onrender.com/uploads/${part.images[0]}`
+                  ? `${API}/uploads/${part.images[0]}`
                   : "https://via.placeholder.com/400"
               }
               alt={part.partName}
@@ -491,7 +491,7 @@ export default function PartDetailPage() {
               {part.images.map((img, idx) => (
                 <img
                   key={idx}
-                  src={`https://newb-1.onrender.com/uploads/${img}`}
+                  src={`${API}/uploads/${img}`}
                   alt=""
                   className="w-24 h-20 object-contain border rounded"
                 />

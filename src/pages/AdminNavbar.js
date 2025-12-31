@@ -115,7 +115,7 @@ import React, { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const NAV_CACHE_KEY = "admin_last_route";
-
+const API = process.env.REACT_APP_API_BASE_URL;
 const AdminNavbar = () => {
   const location = useLocation();
   const navigate = useNavigate();

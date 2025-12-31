@@ -965,7 +965,7 @@ export default function TractorCategoryPage() {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const CACHE_KEY = "tractor_parts_cache";
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   // Load cached data
   useEffect(() => {
     const cached = localStorage.getItem(CACHE_KEY);
@@ -979,19 +979,58 @@ export default function TractorCategoryPage() {
       fetchCategoriesAndParts();
     }
   }, []);
-// https://newb-1.onrender.com
+  // https://newb-1.onrender.com
+  //   async function fetchCategoriesAndParts() {
+  //     setLoadingParts(true);
+  //     try {
+  //       const catRes = await fetch("https://newb-1.onrender.com/api/tractor-categories");
+  //       // const categoriesData = await catRes.json();
+  // const categoriesJson = await catRes.json();
+  // const categoriesData = Array.isArray(categoriesJson)
+  //   ? categoriesJson
+  //   : categoriesJson.categories || categoriesJson.data || [];
+
+  // setCategories(categoriesData);
+  //       const partsRes = await fetch("https://newb-1.onrender.com/api/tractor-parts");
+  //       const partsData = await partsRes.json();
+
+  //       // setCategories(categoriesData);
+  //       setParts(partsData);
+  //       setFilteredParts(partsData);
+  //       if (categoriesData.length) setSelectedCat(categoriesData[0]);
+
+  //       localStorage.setItem(
+  //         CACHE_KEY,
+  //         JSON.stringify({ categories: categoriesData, parts: partsData })
+  //       );
+  //     } catch (err) {
+  //       console.error("Failed loading categories or parts", err);
+  //     } finally {
+  //       setLoadingParts(false);
+  //     }
+  //   }
+
   async function fetchCategoriesAndParts() {
     setLoadingParts(true);
     try {
-      const catRes = await fetch("https://newb-1.onrender.com/api/tractor-categories");
-      const categoriesData = await catRes.json();
+      const catRes = await fetch(`${API}/api/tractor-categories`);
+      const catJson = await catRes.json();
 
-      const partsRes = await fetch("https://newb-1.onrender.com/api/tractor-parts");
-      const partsData = await partsRes.json();
+      const categoriesData = Array.isArray(catJson)
+        ? catJson
+        : catJson.categories || catJson.data || [];
+
+      const partsRes = await fetch(`${API}/api/tractor-parts`);
+      const partsJson = await partsRes.json();
+
+      const partsData = Array.isArray(partsJson)
+        ? partsJson
+        : partsJson.parts || partsJson.data || [];
 
       setCategories(categoriesData);
       setParts(partsData);
       setFilteredParts(partsData);
+
       if (categoriesData.length) setSelectedCat(categoriesData[0]);
 
       localStorage.setItem(
@@ -1071,31 +1110,16 @@ export default function TractorCategoryPage() {
           {sidebarOpen ? "✖" : "☰"}
         </button>
       </div>
-      {/* Sidebar */}
-      {/* <aside className="w-full md:w-64 bg-gray-100 p-4">
-        <h3 className="text-red-600 font-bold text-xl mb-4">Categories</h3>
-     
-        <ul className="space-y-2">
-  {(Array.isArray(categories) ? categories : []).map((cat) => (
-    <li
-      key={cat._id}
-      className={`p-2 rounded cursor-pointer ${
-        selectedCat?._id === cat._id ? "bg-red-100 font-semibold" : "hover:bg-gray-200"
-      }`}
-      onClick={() => setSelectedCat(cat)}
-    >
-      {cat.name}
-    </li>
-  ))}
-</ul>
-      </aside> */}
+
       <aside
         className={`bg-gray-100 p-4 md:sticky md:top-0 h-auto md:h-screen overflow-y-auto transition-transform duration-300
   ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0 fixed md:relative z-20 w-64`}
       >
         <h3 className="text-red-600 font-bold text-xl mb-4 hidden md:block">Categories</h3>
         <ul className="space-y-2">
-          {categories.map((cat) => (
+          {/* {categories.map((cat) => ( */}
+
+          {Array.isArray(categories) && categories.map((cat) => (
             <li
               key={cat._id}
               className={`p-2 rounded cursor-pointer ${selectedCat?._id === cat._id ? "bg-red-100 font-semibold" : "hover:bg-gray-200"
@@ -1112,9 +1136,9 @@ export default function TractorCategoryPage() {
       </aside>
 
       <div
-  className={`md:hidden fixed inset-0 bg-black bg-opacity-30 z-10 ${sidebarOpen ? "block" : "hidden"}`}
-  onClick={() => setSidebarOpen(false)}
-></div>
+        className={`md:hidden fixed inset-0 bg-black bg-opacity-30 z-10 ${sidebarOpen ? "block" : "hidden"}`}
+        onClick={() => setSidebarOpen(false)}
+      ></div>
 
       {/* Main */}
       <main className="flex-1 p-4">
@@ -1175,7 +1199,7 @@ export default function TractorCategoryPage() {
                   <img
                     src={
                       p.images?.[0]
-                        ? `https://newb-1.onrender.com/uploads/${p.images[0]}`
+                        ? `${API}/uploads/${p.images[0]}`
                         : "https://via.placeholder.com/300"
                     }
                     alt={p.partName}

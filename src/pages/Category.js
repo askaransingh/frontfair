@@ -3270,7 +3270,7 @@ export default function CategoryPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 50;
   const CACHE_KEY = "category_parts_cache";
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   const [cart, setCart] = useState(() => {
     if (location.state?.cart?.length > 0) return location.state.cart;
     const user = JSON.parse(localStorage.getItem("currentUser"));
@@ -3298,9 +3298,9 @@ export default function CategoryPage() {
   async function fetchCategoriesAndParts() {
     setLoadingParts(true);
     try {
-      const catRes = await fetch("https://newb-1.onrender.com/api/categories");
+      const catRes = await fetch(`${API}/api/categories`);
       const categoriesData = await catRes.json();
-      const partsRes = await fetch("https://newb-1.onrender.com/api/parts");
+      const partsRes = await fetch(`${API}/api/parts`);
       const partsData = await partsRes.json();
 
       setCategories(categoriesData);
@@ -3351,7 +3351,7 @@ export default function CategoryPage() {
   const handleVinDecode = async () => {
     if (!vin) return alert("Enter VIN");
     try {
-      const res = await fetch(`https://newb-1.onrender.com/decode-vin/${vin}`);
+      const res = await fetch(`${API}/decode-vin/${vin}`);
       const json = await res.json();
       const partsData = Array.isArray(json.relevantParts) ? json.relevantParts : [];
       setParts(partsData);
@@ -3519,7 +3519,7 @@ export default function CategoryPage() {
                     <img
                       src={
                         p.images?.[0]
-                          ? `https://newb-1.onrender.com/uploads/${p.images[0]}`
+                          ? `${API}/uploads/${p.images[0]}`
                           : "https://via.placeholder.com/300"
                       }
                       alt={p.partName}

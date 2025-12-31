@@ -1374,7 +1374,6 @@
 // //   );
 // // }
 
-
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logos from "../assets/logos.png";
@@ -1401,7 +1400,7 @@ export default function Navbar() {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const profileRef = useRef(null);
   const CACHE_KEY = "navbar_search_cache_";
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   /* ================= ADMIN ================= */
   // useEffect(() => {
   //   setIsAdmin(localStorage.getItem("isAdmin") === "true");
@@ -1508,17 +1507,17 @@ export default function Navbar() {
       setSuggestions(JSON.parse(cached));
       return;
     }
-// https://newb-1.onrender.com
+    // https://newb-1.onrender.com
     setLoading(true);
     try {
       let results = [];
       if (isVIN(value)) {
-        const res = await fetch(`https://newb-1.onrender.com/api/decode-vin/${value}`);
+        const res = await fetch(`${API}/api/decode-vin/${value}`);
         const json = await res.json();
         results = json.relevantParts || [];
       } else {
         const res = await fetch(
-          `https://newb-1.onrender.com/api/parts?search=${encodeURIComponent(value)}`
+          `${API}/api/parts?search=${encodeURIComponent(value)}`
         );
         results = await res.json();
       }
@@ -1567,155 +1566,151 @@ export default function Navbar() {
   return (
     <nav className="bg-white border-b shadow sticky top-0 z-50">
       {/* ================= TOP ================= */}
-      <div className="flex items-center justify-between px-4 py-3">
+      {/* <div className="flex items-center justify-between px-4 py-3"> */}
+      {/* <div className="flex flex-col md:flex-row items-center justify-between px-4 py-3"> */}
+      {/* <div className="px-4 py-3"> */}
+  <div className="px-4 py-3">
+  {/* TOP ROW */}
+  <div className="flex items-center gap-4 md:gap-6">
+    
+    {/* LOGO */}
+    <div
+      onClick={() => navigate("/")}
+      className="flex items-center gap-2 cursor-pointer shrink-0"
+    >
+      <img src={logos} alt="logo" className="h-10" />
+      <h2 className="text-xl font-bold whitespace-nowrap">
+        FairDeal<span className="text-red-600">TruckParts</span>
+      </h2>
+    </div>
 
-        {/* LOGO */}
-        <div
-          onClick={() => navigate("/")}
-          className="flex items-center gap-2 cursor-pointer"
-        >
-          <img src={logos} alt="logo" className="h-10" />
-          <h2 className="text-xl font-bold">
-            FairDeal<span className="text-red-600">TruckParts</span>
-          </h2>
-        </div>
+    {/* SEARCH — DESKTOP INLINE */}
+    <div
+      ref={searchRef}
+      className="hidden md:block flex-1 relative"
+    >
+      <form onSubmit={handleSubmit}>
+        <input
+          value={search}
+          onChange={handleSearchInput}
+          placeholder="Search Part, Brand, OEM or VIN"
+          className="w-full px-4 py-2 border rounded focus:ring-2 focus:ring-red-600"
+        />
+      </form>
 
-        {/* SEARCH DESKTOP */}
-        <div ref={searchRef} className="relative  w-1/2">
-          <form onSubmit={handleSubmit}>
-            <input
-              value={search}
-              onChange={handleSearchInput}
-              placeholder="Search Part, Brand, OEM or VIN"
-              className="w-full px-4 py-2 border rounded focus:ring-2 focus:ring-red-600"
-            />
-          </form>
-
-          {suggestions.length > 0 && (
-            <div className="absolute w-full bg-white border rounded shadow-lg z-50">
-              {suggestions.map((p) => (
-                <div
-                  key={p._id}
-                  onClick={() => navigate(`/part/${p._id}`)}
-                  className="flex gap-3 p-2 hover:bg-gray-100 cursor-pointer"
-                >
-                  <img
-                    src={p.images?.[0] || "https://via.placeholder.com/40"}
-                    className="w-10 h-10 rounded object-cover"
-                  />
-                  <div>
-                    <p className="font-semibold text-sm">{p.partName}</p>
-                    <p className="text-xs text-gray-500">{p.brand}</p>
-                  </div>
-                </div>
-              ))}
+      {suggestions.length > 0 && (
+        <div className="absolute w-full bg-white border rounded shadow-lg z-50">
+          {suggestions.map((p) => (
+            <div
+              key={p._id}
+              onClick={() => navigate(`/part/${p._id}`)}
+              className="flex gap-3 p-2 hover:bg-gray-100 cursor-pointer"
+            >
+              <img
+                src={p.images?.[0] || "https://via.placeholder.com/40"}
+                className="w-10 h-10 rounded object-cover"
+              />
+              <div>
+                <p className="font-semibold text-sm">{p.partName}</p>
+                <p className="text-xs text-gray-500">{p.brand}</p>
+              </div>
             </div>
-          )}
+          ))}
         </div>
+      )}
+    </div>
 
-        {/* RIGHT SIDE */}
-        <div className="flex items-center gap-4 relative" ref={signupRef}>
-          <a
-            href="tel:+919876543210"
-            className="hidden md:flex items-center gap-1 text-gray-700"
-          >
-            <FiPhoneCall /> +91 98765 43210
-          </a>
+    {/* RIGHT SIDE */}
+    <div className="ml-auto flex items-center gap-4" ref={signupRef}>
+      
+      {/* PHONE */}
+      <a
+        href="tel:+919876543210"
+        className="hidden md:flex items-center gap-1 text-gray-700"
+      >
+        <FiPhoneCall /> +91 98765 43210
+      </a>
 
-          {/* DESKTOP AUTH (UNCHANGED) */}
+      {/* PROFILE / SIGNUP */}
+      <div className="relative" ref={profileRef}>
+        {displayName ? (
+          <>
+            <button
+              onClick={() => setShowProfileMenu(!showProfileMenu)}
+              className="flex items-center gap-1 font-medium text-gray-800 hover:text-red-600"
+            >
+              <FiUser />
+              {displayName.split(" ")[0]}
+            </button>
 
-          <div className="hidden md:flex items-center relative" ref={profileRef}>
-            {displayName ? (
-              <>
-                {/* NAME BUTTON */}
+            {showProfileMenu && (
+              <div className="absolute right-0 mt-2 w-44 bg-white border rounded shadow-lg z-50">
                 <button
-                  onClick={() => setShowProfileMenu(!showProfileMenu)}
-                  className="flex items-center gap-1 font-medium text-gray-800 hover:text-red-600"
-                >
-                  <FiUser />
-                  {displayName.split(" ")[0]}
-                </button>
-
-                {/* DROPDOWN */}
-                {showProfileMenu && (
-                  <div className="absolute right-0 top-8 w-44 bg-white border rounded shadow-lg z-50">
-                    <button
-                      onClick={goToDashboard}
-                      className="block w-full px-4 py-2 text-left hover:bg-gray-100"
-                    >
-                      Dashboard
-                    </button>
-
-                    <button
-                      onClick={handleLogout}
-                      className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
-                    >
-                      Logout
-                    </button>
-                  </div>
-                )}
-              </>
-            ) : (
-              <>
-                {/* <button onClick={() => navigate("/SignupStep1")}>User</button>
-                <button onClick={() => navigate("/DriverSignup")}>Driver</button>
-                <button onClick={() => navigate("/MechanicSignup")}>Mechanic</button> */}
-                <div className="flex gap-4">
-                  <button className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" onClick={() => navigate("/SignupStep1")}>
-                    User
-                  </button>
-                  <button className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900" onClick={() => navigate("/DriverSignup")}>
-                    Driver
-                  </button>
-                  <button className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800" onClick={() => navigate("/MechanicSignup")}>
-                    Mechanic
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* MOBILE SIGNUP BUTTON */}
-          <div className="md:hidden">
-            {displayName ? (
-              <span className="font-medium">{displayName.split(" ")[0]}</span>
-            ) : (
-              <button
-                onClick={() => setShowSignupCard(!showSignupCard)}
-                className="border px-3 py-1 rounded"
-              >
-                Sign Up
-              </button>
-            )}
-
-            {/* SIGNUP CARD */}
-            {showSignupCard && (
-              <div className="absolute right-0 mt-2 bg-white border rounded shadow-lg w-44 z-50">
-                <button
-                  onClick={() => navigate("/SignupStep1")}
+                  onClick={goToDashboard}
                   className="block w-full px-4 py-2 text-left hover:bg-gray-100"
                 >
-                  User Login
+                  Dashboard
                 </button>
                 <button
-                  onClick={() => navigate("/DriverSignup")}
-                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                  onClick={handleLogout}
+                  className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
                 >
-                  Driver Signup
-                </button>
-                <button
-                  onClick={() => navigate("/MechanicSignup")}
-                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
-                >
-                  Mechanic Signup
+                  Logout
                 </button>
               </div>
             )}
-          </div>
+          </>
+        ) : (
+          <>
+            {/* MOBILE SIGNUP */}
+            <button
+              className="md:hidden border px-3 py-1 rounded"
+              onClick={() => setShowSignupCard(!showSignupCard)}
+            >
+              Sign Up
+            </button>
 
-
-        </div>
+            {/* DESKTOP BUTTONS */}
+            <div className="hidden md:flex gap-3">
+              <button
+                className="bg-red-600 text-white px-4 py-2 rounded"
+                onClick={() => navigate("/SignupStep1")}
+              >
+                User
+              </button>
+              <button
+                className="bg-gray-800 text-white px-4 py-2 rounded"
+                onClick={() => navigate("/DriverSignup")}
+              >
+                Driver
+              </button>
+              <button
+                className="bg-black text-white px-4 py-2 rounded"
+                onClick={() => navigate("/MechanicSignup")}
+              >
+                Mechanic
+              </button>
+            </div>
+          </>
+        )}
       </div>
+    </div>
+  </div>
+
+  {/* SEARCH — MOBILE BELOW */}
+  <div ref={searchRef} className="mt-3 md:hidden relative">
+    <form onSubmit={handleSubmit}>
+      <input
+        value={search}
+        onChange={handleSearchInput}
+        placeholder="Search Part, Brand, OEM or VIN"
+        className="w-full px-4 py-2 border rounded focus:ring-2 focus:ring-red-600"
+      />
+    </form>
+  </div>
+</div>
+
+      {/* </div> */}
 
       {/* ================= HORIZONTAL ROUTES ================= */}
       <div className="overflow-x-auto whitespace-nowrap px-4 py-2 bg-gray-50 flex gap-4">

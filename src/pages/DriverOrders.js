@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 
 function DriverOrders({ driverId }) {
   const [orders, setOrders] = useState([]);
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   // useEffect(() => {
   //   fetch(`http://localhost:6003/api/drivers/${driverId}/orders`)
   //     .then((res) => res.json())
@@ -13,8 +13,7 @@ function DriverOrders({ driverId }) {
   const uploadProof = async (orderId, file) => {
     const formData = new FormData();
     formData.append("proof", file);
-    // https://newb-1.onrender.com
-    await fetch(`https://newb-1.onrender.com/api/drivers/${orderId}/proof`, {
+    await fetch(`${API}/api/drivers/${orderId}/proof`, {
       method: "POST",
       body: formData,
     });
@@ -31,7 +30,7 @@ function DriverOrders({ driverId }) {
 // https://newb-1.onrender.com
   const getOrders = async () => {
     try {
-      const res = await fetch(`https://newb-1.onrender.com/api/drivers/${driverId}/orders`);
+      const res = await fetch(`${API}/api/drivers/${driverId}/orders`);
       if (!res.ok) throw new Error("Failed to fetch orders");
       const data = await res.json();
       setOrders(Array.isArray(data) ? data : []);

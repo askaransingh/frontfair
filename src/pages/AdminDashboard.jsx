@@ -198,14 +198,14 @@ export default function AdminDashboard() {
 
   const MECHANIC_CACHE = "admin_mechanics_cache";
   const JOBS_CACHE = "admin_jobs_cache";
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   // ✅ Fetch all data with cache
   const fetchData = async () => {
     setLoading(true);
     try {
       const [mRes, jRes] = await Promise.all([
-        fetch("https://newb-1.onrender.com/admin/mechanics"),
-        fetch("https://newb-1.onrender.com/admin/jobs"),
+        fetch(`${API}/admin/mechanics`),
+        fetch(`${API}/admin/jobs`),
       ]);
 
       const mData = await mRes.json();
@@ -233,7 +233,7 @@ export default function AdminDashboard() {
 
   // ✅ Actions
   const approve = async (id) => {
-    await fetch(`https://newb-1.onrender.com/admin/approve/${id}`, {
+    await fetch(`${API}/admin/approve/${id}`, {
       method: "POST",
     });
     alert("Mechanic approved");
@@ -242,7 +242,7 @@ export default function AdminDashboard() {
 // https://newb-1.onrender.com
   const assignJob = async (jobId, mechanicId) => {
     if (!mechanicId) return;
-    await fetch("https://newb-1.onrender.com/admin/assign-job", {
+    await fetch(`${API}/admin/assign-job`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ jobId, mechanicId }),
@@ -252,7 +252,7 @@ export default function AdminDashboard() {
   };
 // https://newb-1.onrender.com
   const payMechanic = async (jobId) => {
-    await fetch("https://newb-1.onrender.com/admin/pay-mechanic", {
+    await fetch(`${API}/admin/pay-mechanic`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ jobId }),
@@ -295,7 +295,7 @@ export default function AdminDashboard() {
                   {Object.entries(m.documents || {}).map(([key, value]) => (
                     <li key={key}>
                       <a
-                        href={`https://newb-1.onrender.com/${value}`}
+                        href={`${API}/${value}`}
                         target="_blank"
                         rel="noreferrer"
                         className="underline"

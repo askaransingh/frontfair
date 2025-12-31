@@ -204,10 +204,11 @@ const SearchBar = () => {
     fetchParts();
   }, []);
 // https://newb-1.onrender.com
+  const API = process.env.REACT_APP_API_BASE_URL;
   const fetchParts = async (params = {}) => {
     try {
       const queryString = new URLSearchParams(params).toString();
-      const res = await fetch(`https://newb-1.onrender.com/search?${queryString}`);
+      const res = await fetch(`${API}/search?${queryString}`);
       const data = await res.json();
       setParts(data.results);
     } catch (err) {

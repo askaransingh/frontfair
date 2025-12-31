@@ -413,10 +413,10 @@ export default function TractorPartDetailPage() {
       setLoading(false);
       return;
     }
-
+// https://newb-1.onrender.com
     // 3️⃣ From API
     try {
-      const res = await fetch(`http://localhost:6003/api/tractor/parts/${id}`);
+      const res = await fetch(`https://newb-1.onrender.com/api/tractor/parts/${id}`);
       const data = await res.json();
       setPart(data);
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
@@ -494,7 +494,7 @@ export default function TractorPartDetailPage() {
                 part.images?.[0]
                   ? part.images[0].startsWith("http")
                     ? part.images[0]
-                    : `http://localhost:6003/uploads/${part.images[0]}`
+                    : `https://newb-1.onrender.com/uploads/${part.images[0]}`
                   : "https://via.placeholder.com/400"
               }
               alt={part.partName}
@@ -507,7 +507,7 @@ export default function TractorPartDetailPage() {
               {part.images.map((img, idx) => (
                 <img
                   key={idx}
-                  src={img.startsWith("http") ? img : `http://localhost:6003/uploads/${img}`}
+                  src={img.startsWith("http") ? img : `https://newb-1.onrender.com/uploads/${img}`}
                   alt={`img-${idx}`}
                   className="w-24 h-20 object-contain border rounded hover:shadow cursor-pointer"
                 />

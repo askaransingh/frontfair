@@ -469,7 +469,7 @@ import { useNavigate } from "react-router-dom";
 function SignupStep1() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const navigate = useNavigate();
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   const handleNext = (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.password) {

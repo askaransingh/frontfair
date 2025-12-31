@@ -115,7 +115,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function MechanicSignup() {
   const navigate = useNavigate();
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   // ✅ Form state with caching
   const [form, setForm] = useState(() => {
     const saved = localStorage.getItem("mechanicForm");
@@ -197,7 +197,7 @@ export default function MechanicSignup() {
     Object.entries(files).forEach(([key, file]) => file && fd.append(key, file));
 // https://newb-1.onrender.com
     try {
-      const res = await fetch("https://newb-1.onrender.com/mechanic/signup", {
+      const res = await fetch(`${API}/mechanic/signup`, {
         method: "POST",
         body: fd,
       });

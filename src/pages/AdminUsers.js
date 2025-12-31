@@ -144,7 +144,7 @@ import React, { useEffect, useState } from "react";
 import AdminNavbar from "./AdminNavbar";
 
 const CACHE_KEY = "admin_users_cache";
-
+const API = process.env.REACT_APP_API_BASE_URL;
 const inputClass =
   "w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500";
 
@@ -171,7 +171,7 @@ export default function AdminUsers() {
   /* ================= FETCH USERS ================= */
   const fetchUsers = async () => {
     try {
-      const res = await fetch("https://newb-1.onrender.com/api/users/all");
+      const res = await fetch(`${API}/api/users/all`);
       const data = await res.json();
       setUsers(data);
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
@@ -190,8 +190,8 @@ export default function AdminUsers() {
     e.preventDefault();
 
     const url = editingUser
-      ? `https://newb-1.onrender.com/api/users/update/${editingUser._id}`
-      : "https://newb-1.onrender.com/api/users/add";
+      ? `${API}/api/users/update/${editingUser._id}`
+      : `${API}/api/users/add`;
 
     const method = editingUser ? "PUT" : "POST";
 
@@ -221,7 +221,7 @@ export default function AdminUsers() {
   /* ================= DELETE ================= */
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure?")) return;
-    await fetch(`https://newb-1.onrender.com/api/users/delete/${id}`, { method: "DELETE" });
+    await fetch(`${API}/api/users/delete/${id}`, { method: "DELETE" });
     fetchUsers();
   };
 

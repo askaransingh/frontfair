@@ -48,7 +48,7 @@ export default function AssignJob() {
     mechanicId: "",
   });
   const [loading, setLoading] = useState(false);
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   const JOBS_CACHE = "admin_jobs_cache";
   const MECH_CACHE = "admin_mechanics_cache";
 
@@ -57,8 +57,8 @@ export default function AssignJob() {
     setLoading(true);
     try {
       const [jobsRes, mechRes] = await Promise.all([
-        fetch("https://newb-1.onrender.com/admin/jobs"),
-        fetch("https://newb-1.onrender.com/admin/mechanics"),
+        fetch(`${API}/admin/jobs`),
+        fetch(`${API}/admin/mechanics`),
       ]);
 
       const jobsData = await jobsRes.json();
@@ -92,8 +92,8 @@ export default function AssignJob() {
       alert("Please select both job and mechanic");
       return;
     }
-// https://newb-1.onrender.com
-    await fetch("https://newb-1.onrender.com/admin/assign-job", {
+
+    await fetch(`${API}/admin/assign-job`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(selected),

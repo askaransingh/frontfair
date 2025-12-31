@@ -164,12 +164,12 @@ const CACHE_KEY = "admin_all_orders_cache";
 export default function AdminAllOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   /* ================= FETCH ORDERS ================= */
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const res = await fetch("https://newb-1.onrender.com/api/orders");
+      const res = await fetch(`${API}/api/orders`);
       const data = await res.json();
       setOrders(Array.isArray(data) ? data : []);
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
@@ -199,7 +199,7 @@ export default function AdminAllOrders() {
     if (!amount || Number(amount) <= 0) return;
 
     try {
-      const res = await fetch("https://newb-1.onrender.com/drivers/pay-driver", {
+      const res = await fetch(`${API}/drivers/pay-driver`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderId, amount }),
@@ -221,7 +221,7 @@ export default function AdminAllOrders() {
     if (!amount || Number(amount) <= 0) return;
 // https://newb-1.onrender.com
     try {
-      const res = await fetch("https://newb-1.onrender.com/admin/pay-mechanic", {
+      const res = await fetch(`${API}/admin/pay-mechanic`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ invoiceId, amount }),

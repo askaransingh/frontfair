@@ -152,7 +152,7 @@ export default function DriverDashboard() {
     return saved ? JSON.parse(saved) : null;
   });
   const [loading, setLoading] = useState(false);
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   // ✅ Fetch orders for driver
   const fetchOrders = async () => {
     if (!driver) return;
@@ -160,7 +160,7 @@ export default function DriverDashboard() {
     try {
       // https://newb-1.onrender.com
       const res = await fetch(
-        `https://newb-1.onrender.com/api/drivers/orders/${driver._id}`
+        `${API}/api/drivers/orders/${driver._id}`
       );
       const data = await res.json();
       setOrders(Array.isArray(data) ? data : []);
@@ -187,7 +187,7 @@ export default function DriverDashboard() {
     formData.append("proof", file);
 
     try {
-      await fetch(`https://newb-1.onrender.com/api/drivers/upload-proof/${orderId}`, {
+      await fetch(`${API}/api/drivers/upload-proof/${orderId}`, {
         method: "POST",
         body: formData,
       });

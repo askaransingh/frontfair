@@ -383,7 +383,7 @@ import { useParams, useNavigate } from "react-router-dom";
 export default function PartPreview() {
   const { id } = useParams();
   const navigate = useNavigate();
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   const CACHE_KEY = `pickup_part_${id}`;
   const [part, setPart] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -404,7 +404,7 @@ export default function PartPreview() {
 // https://newb-1.onrender.com
     // 2️⃣ Fetch from API
     try {
-      const res = await fetch(`https://newb-1.onrender.com/api/pickup/parts/${id}`);
+      const res = await fetch(`${API}/api/pickup/parts/${id}`);
       const data = await res.json();
       setPart(data);
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
@@ -478,7 +478,7 @@ export default function PartPreview() {
                 part.images?.[0]
                   ? part.images[0].startsWith("http")
                     ? part.images[0]
-                    : `https://newb-1.onrender.com/uploads/${part.images[0]}`
+                    : `${API}/uploads/${part.images[0]}`
                   : "https://via.placeholder.com/400"
               }
               alt={part.partName}
@@ -491,7 +491,7 @@ export default function PartPreview() {
               {part.images.map((img, idx) => (
                 <img
                   key={idx}
-                  src={img.startsWith("http") ? img : `https://newb-1.onrender.com/uploads/${img}`}
+                  src={img.startsWith("http") ? img : `${API}/uploads/${img}`}
                   alt={`img-${idx}`}
                   className="w-24 h-20 object-contain border rounded hover:shadow cursor-pointer"
                 />

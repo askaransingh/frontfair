@@ -95,12 +95,12 @@ const CACHE_KEY = "admin_invoice_history_cache";
 export default function InvoiceHistoryPage() {
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   /* ================= FETCH ================= */
   const fetchInvoices = async () => {
     try {
       setLoading(true);
-      const res = await fetch("https://newb-1.onrender.com/admin/invoice-history");
+      const res = await fetch(`${API}/admin/invoice-history`);
       const data = await res.json();
 
       const safeData = Array.isArray(data) ? data : [];
@@ -125,7 +125,7 @@ export default function InvoiceHistoryPage() {
     if (!window.confirm("Pay mechanic now?")) return;
 
     try {
-      const res = await fetch("https://newb-1.onrender.com/admin/pay-mechanic", {
+      const res = await fetch(`${API}/admin/pay-mechanic`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ invoiceId }),

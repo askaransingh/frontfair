@@ -21,9 +21,10 @@ function Catalog() {
   const [vinData, setVinData] = useState(null);
   const [quantities, setQuantities] = useState({});
   const navigate = useNavigate();
+  const API = process.env.REACT_APP_API_BASE_URL;
 // https://newb-1.onrender.com
   useEffect(() => {
-    fetch("https://newb-1.onrender.com/api/airsprings")
+    fetch(`${API}/api/airsprings`)
       .then((res) => res.json())
       .then((data) => {
         setParts(data);
@@ -35,7 +36,7 @@ function Catalog() {
   const handleVinDecode = async () => {
     if (!vin) return alert("Please enter a VIN");
     try {
-      const res = await fetch(`https://newb-1.onrender.com/decode-vin/${vin}`);
+      const res = await fetch(`${API}/decode-vin/${vin}`);
       if (!res.ok) throw new Error("Failed to decode VIN");
       const { vinData, relevantParts } = await res.json();
       setVinData(vinData);

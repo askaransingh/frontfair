@@ -272,7 +272,7 @@ export default function AdminPage() {
   const [newCatName, setNewCatName] = useState("");
   const [parts, setParts] = useState([]);
   const [editPartId, setEditPartId] = useState(null);
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   const [partForm, setPartForm] = useState({
     partName: "",
     year: "",
@@ -302,7 +302,7 @@ export default function AdminPage() {
 // https://newb-1.onrender.com
   async function loadCategories() {
     try {
-      const res = await fetch("https://newb-1.onrender.com/api/categories");
+      const res = await fetch(`${API}/api/categories`);
       const data = await res.json();
       setCategories(Array.isArray(data) ? data : []);
       localStorage.setItem(CAT_CACHE, JSON.stringify(data));
@@ -324,7 +324,7 @@ export default function AdminPage() {
 
   async function loadParts(catId) {
     try {
-      const res = await fetch(`https://newb-1.onrender.com/api/parts?category=${catId}`);
+      const res = await fetch(`${API}/api/parts?category=${catId}`);
       const data = await res.json();
       setParts(Array.isArray(data) ? data : []);
       localStorage.setItem(PART_CACHE(catId), JSON.stringify(data));
@@ -337,7 +337,7 @@ export default function AdminPage() {
   /* -------------------- CATEGORY CRUD -------------------- */
   async function createCategory() {
     if (!newCatName.trim()) return alert("Category name required");
-    await fetch("https://newb-1.onrender.com/api/categories", {
+    await fetch(`${API}/api/categories`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: newCatName }),
@@ -349,7 +349,7 @@ export default function AdminPage() {
   async function updateCategory(id) {
     const name = prompt("New category name?");
     if (!name) return;
-    await fetch(`https://newb-1.onrender.com/api/categories/${id}`, {
+    await fetch(`${API}/api/categories/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name }),
@@ -359,7 +359,7 @@ export default function AdminPage() {
 
   async function deleteCategory(id) {
     if (!window.confirm("Delete this category?")) return;
-    await fetch(`https://newb-1.onrender.com/api/categories/${id}`, { method: "DELETE" });
+    await fetch(`${API}/api/categories/${id}`, { method: "DELETE" });
     setSelectedCategory(null);
     loadCategories();
   }
@@ -380,8 +380,8 @@ export default function AdminPage() {
     fd.append("category", selectedCategory._id);
 
     const url = editPartId
-      ? `https://newb-1.onrender.com/api/parts/${editPartId}`
-      : "https://newb-1.onrender.com/api/parts";
+      ? `${API}/api/parts/${editPartId}`
+      : `${API}/api/parts`;
 
     await fetch(url, { method: editPartId ? "PUT" : "POST", body: fd });
 
@@ -414,7 +414,7 @@ export default function AdminPage() {
 
   async function deletePart(id) {
     if (!window.confirm("Delete this part?")) return;
-    await fetch(`https://newb-1.onrender.com/api/parts/${id}`, { method: "DELETE" });
+    await fetch(`${API}/api/parts/${id}`, { method: "DELETE" });
     loadParts(selectedCategory._id);
   }
 

@@ -627,7 +627,7 @@ export default function AdminPage() {
   /* ---------------- CACHE KEYS ---------------- */
   const CAT_CACHE = "pickup_categories_cache";
   const PART_CACHE = (id) => `pickup_parts_${id}`;
-
+   const API = process.env.REACT_APP_API_BASE_URL;
   /* ---------------- LOAD CATEGORIES ---------------- */
   useEffect(() => {
     loadCategories();
@@ -635,7 +635,7 @@ export default function AdminPage() {
 // https://newb-1.onrender.com
   async function loadCategories() {
     try {
-      const res = await fetch("https://newb-1.onrender.com/api/pickup/categories");
+      const res = await fetch(`${API}/api/pickup/categories`);
       const data = await res.json();
       const safe = Array.isArray(data) ? data : [];
       setCategories(safe);
@@ -656,7 +656,7 @@ export default function AdminPage() {
   async function loadParts(catId) {
     try {
       const res = await fetch(
-        `https://newb-1.onrender.com/api/pickup/parts?category=${catId}`
+        `${API}/api/pickup/parts?category=${catId}`
       );
       const data = await res.json();
       const safe = Array.isArray(data) ? data : [];
@@ -671,7 +671,7 @@ export default function AdminPage() {
   /* ---------------- CATEGORY CRUD ---------------- */
   async function createCategory() {
     if (!newCatName.trim()) return alert("Category name required");
-    await fetch("https://newb-1.onrender.com/api/pickup/categories", {
+    await fetch(`${API}/api/pickup/categories`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: newCatName }),
@@ -683,7 +683,7 @@ export default function AdminPage() {
   async function updateCategory(id) {
     const name = prompt("New category name?");
     if (!name) return;
-    await fetch(`https://newb-1.onrender.com/api/pickup/categories/${id}`, {
+    await fetch(`${API}/api/pickup/categories/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name }),
@@ -693,7 +693,7 @@ export default function AdminPage() {
 
   async function deleteCategory(id) {
     if (!window.confirm("Delete category?")) return;
-    await fetch(`https://newb-1.onrender.com/api/pickup/categories/${id}`, {
+    await fetch(`${API}/api/pickup/categories/${id}`, {
       method: "DELETE",
     });
     setSelectedCategory(null);
@@ -708,7 +708,7 @@ export default function AdminPage() {
 
   async function deletePart(id) {
     if (!window.confirm("Delete part?")) return;
-    await fetch(`https://newb-1.onrender.com/api/pickup/parts/${id}`, {
+    await fetch(`${API}/api/pickup/parts/${id}`, {
       method: "DELETE",
     });
     loadParts(selectedCategory._id);
@@ -726,8 +726,8 @@ export default function AdminPage() {
     fd.append("category", selectedCategory._id);
 
     const url = editPartId
-      ? `https://newb-1.onrender.com/api/pickup/parts/${editPartId}`
-      : "https://newb-1.onrender.com/api/pickup/parts";
+      ? `${API}/api/pickup/parts/${editPartId}`
+      : `${API}/api/pickup/parts`;
 
     await fetch(url, { method: editPartId ? "PUT" : "POST", body: fd });
 

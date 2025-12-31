@@ -216,10 +216,10 @@ export default function CheckOrdersAdmin() {
 
   const ORDER_CACHE = "admin_orders_cache";
   const DRIVER_CACHE = "admin_drivers_cache";
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   /* ================= FETCH ORDERS ================= */
   useEffect(() => {
-    fetch("https://newb-1.onrender.com/api/orders")
+    fetch(`${API}/api/orders`)
       .then((res) => res.json())
       .then((data) => {
         const safe = Array.isArray(data) ? data : [];
@@ -234,7 +234,7 @@ export default function CheckOrdersAdmin() {
 
   /* ================= FETCH DRIVERS ================= */
   useEffect(() => {
-    fetch("https://newb-1.onrender.com/api/drivers")
+    fetch(`${API}/api/drivers`)
       .then((res) => res.json())
       .then((data) => {
         const safe = Array.isArray(data) ? data : [];
@@ -249,7 +249,7 @@ export default function CheckOrdersAdmin() {
 
   /* ================= UPDATE STATUS ================= */
   const handleStatusChange = async (orderId, status) => {
-    await fetch(`https://newb-1.onrender.com/api/orders/${orderId}`, {
+    await fetch(`${API}/api/orders/${orderId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
@@ -263,7 +263,7 @@ export default function CheckOrdersAdmin() {
   /* ================= ASSIGN DRIVER ================= */
   const handleAssignDriver = async (orderId, driverId) => {
     if (!driverId) return;
-    await fetch(`https://newb-1.onrender.com/api/drivers/assign/${orderId}`, {
+    await fetch(`${API}/api/drivers/assign/${orderId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ driverId }),

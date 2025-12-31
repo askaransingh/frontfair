@@ -317,7 +317,7 @@ function Profile() {
   const [user, setUser] = useState(null);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
-
+  const API = process.env.REACT_APP_API_BASE_URL;
   // 🔴 Load logged-in user
   useEffect(() => {
     const savedUser = localStorage.getItem("currentUser");
@@ -341,7 +341,7 @@ function Profile() {
       setLoading(true);
       try {
         const res = await fetch(
-          `https://newb-1.onrender.com/api/orders?email=${user.email}`
+          `${API}/api/orders?email=${user.email}`
         );
         const data = await res.json();
         setOrders(data);

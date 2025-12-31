@@ -41,11 +41,12 @@ export default function AdminCompletedJobsList() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const API = process.env.REACT_APP_API_BASE_URL;
 // https://newb-1.onrender.com
   /* ================= FETCH JOBS ================= */
   const fetchJobs = async () => {
     try {
-      const res = await fetch("https://newb-1.onrender.com/admin/completed-jobs");
+      const res = await fetch(`${API}/admin/completed-jobs`);
       const data = await res.json();
       setJobs(data);
       localStorage.setItem(CACHE_KEY, JSON.stringify(data));
